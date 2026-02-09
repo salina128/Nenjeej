@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day, Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink:#ffc0cb;
+  --cream:#fdf5e6;
+  --cocoa:#3d251e;
+  --gold:#c5a059;
+}
+
+*{box-sizing:border-box;}
+body,html{margin:0;padding:0;font-family:'Poppins',sans-serif;overflow-x:hidden;scroll-behavior:smooth;}
+
+section{width:100vw;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+
+.btn-start{background:var(--gold);color:white;border:none;padding:14px 30px;border-radius:50px;font-size:1.1rem;cursor:pointer;margin-top:20px;}
+
+#page1{background:var(--pink);}
+#page1 img{width:180px;margin-bottom:20px;}
+
+#page2{display:none;background:var(--cream);color:var(--cocoa);padding:30px;}
+#page2 h2{font-family:'Playfair Display';margin-bottom:20px;}
+.card-container{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:20px;}
+.card{background:white;width:90%;max-width:350px;border-radius:20px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.15);}
+.card img{width:100%;}
+.card-text{padding:15px;font-family:'Playfair Display',serif;}
+.choco-fall{position:absolute;top:-10%;font-size:24px;animation:fall linear infinite;pointer-events:none;}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+#page3{display:none;background:var(--pink);position:relative;flex-direction:column;}
+.envelope{font-size:90px;cursor:pointer;animation:float 2s ease-in-out infinite;}
+.envelope:hover{transform:scale(1.1);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+
+#final-letter{
+  display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:white;color:var(--cocoa);width:85%;max-width:500px;padding:25px;border-radius:20px;
+  text-align:center;box-shadow:0 0 40px rgba(0,0,0,.25);z-index:100;
+}
+
+#letter-text{white-space:pre-line;text-align:center;font-family:'Playfair Display';font-size:16px;}
+</style>
+</head>
+<body>
+
+<audio id="loveSong" preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <img src="intro.gif" alt="Intro GIF">
+  <h1>Hey Cutie Pie! 🌸</h1>
+  <p>Preparing something super sweet for you…</p>
+  <button class="btn-start" onclick="showPage2()">Continue 🍫</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <h2>Chocolate Day Special 🍫</h2>
+  <p>Life is sweeter with you! ❤️ Choose your sweetness:</p>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="oreo.png" alt="Oreo">
+      <div class="card-text">You are sweeter than this Oreo! 😘</div>
+    </div>
+    <div class="card">
+      <img src="kitkat.png" alt="KitKat">
+      <div class="card-text">You melt my heart like KitKat! 💖</div>
+    </div>
+    <div class="card">
+      <img src="cake.png" alt="Chocolate Cake">
+      <div class="card-text">Life is delicious with you, my love 🍰</div>
+    </div>
+    <button class="btn-start" onclick="showPage3()">Open Your Gift 🎁</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <p>Click to open your love letter</p>
+
+  <div id="final-letter">
+    <img src="kiss.gif" width="120" alt="Kiss GIF">
+    <div id="letter-text"></div>
+  </div>
+</section>
+
+<script>
+let page1=document.getElementById("page1");
+let page2=document.getElementById("page2");
+let page3=document.getElementById("page3");
+let loveSong=document.getElementById("loveSong");
+let letterText=document.getElementById("letter-text");
+
+function showPage2(){
+  page1.style.display="none";
+  page2.style.display="flex";
+  startChocoFall(20);
+}
+
+function showPage3(){
+  page2.style.display="none";
+  page3.style.display="flex";
+}
+
+let rainStarted=false;
+function openLetter(){
+  document.querySelector(".envelope").style.display="none";
+  document.getElementById("final-letter").style.display="block";
+  loveSong.play();
+  if(!rainStarted){rainStarted=true;startChocoFall(50);}
+  typeLoveLetter();
+}
+
+// Chocolate falling emojis
+function startChocoFall(count){
+  for(let i=0;i<count;i++){
+    let c=document.createElement("div");
+    c.className="choco-fall";
+    c.innerText="🍫💗";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(c);
+  }
+}
+
+// Slow typing 100-word love letter
+const loveLetter = `Timilai Happy Chocolate Day! 🍫
+Ma timi lai hamesha khusi dekhna chahanchu 💖
+Jasto chocolate melt huncha, tyesari nai mero maya timi ma melt huncha ❤️
+Ma chahanchu hami sanga sanga jiwan byatit garna 💍✨
+Timi mero sapana ho, mero saath ho, mero life ho
+Hami sath-sathai hamesha rahun
+Timro muskan le mero din ramro banaucha
+Timro maya le mero hriday bhariyo
+Timi nai mero chocolate, timi nai mero joy 😘
+Ma timi sanga hamesha rahna chahanchu
+Jasto chocolate ko sweetness jasto timro prem mitho cha
+Mero sapana hami sanga chocolate cake khane ho
+Ma timi lai hamesha cherish garne
+Timi mero inspiration ho
+Timi sanga jeewan bhari prem garnu parcha
+Timi mero happiness ko source ho
+Hami sanga sanga hamesha laugh garna parcha
+Ma timi lai love garna hamesha ready chu
+Timi mero heart ko beat ho
+Timi mero chocolate sweet ho
+Hami sanga chocolate, love ani memories banaune
+Hamesha timi mero life ma rahun
+Mero heart ma timi mero best ho
+Timi mero joy ho, mero happiness ho
+Mero sapana ma timi mero love ho
+Timi mero dream ho
+Timi mero forever ho
+Hamesha timi mero saath rahun
+Timro smile mero joy ho
+Timro touch mero love ho
+Timro sweet words mero life ho
+Mero hriday timro lagi dhadakdai cha
+Hamesha timi mero happiness ho
+Timi mero inspiration ho
+Timi mero joy ho
+Mero life timi sanga complete cha
+Ma timi lai hamesha love garna chahanchu
+Timi mero sweetness ho
+Timi mero forever ho
+Mero dream timi ho
+Timro love mero heart ma cha
+Hamesha timi mero saath ho
+Ma timi lai cherish garna chahanchu
+Mero happiness timro lagi cha
+Hami sanga sanga prem garnu cha
+Timi mero chocolate ho
+Timi mero sweet ho
+Hamesha timi mero joy ho
+Timro smile mero love ho
+Timro touch mero inspiration ho
+Timro words mero happiness ho
+Timro love mero chocolate ho
+Timi mero forever ho
+Timi mero happiness ho
+Hamesha timi mero saath rahun
+Ma timi lai cherish garna chahanchu
+Mero hriday timro lagi cha
+Timro muskan mero life ho
+Hamesha timi mero dream ho
+Timi mero inspiration ho
+Ma timi sanga hamesha rahna chahanchu
+Timi mero forever ho
+Ma timi lai hamesha love garna chahanchu
+Timro smile mero joy ho
+Timro chocolate jasto timro prem mitho cha
+Ma timi sanga prem garna ready chu
+Timi mero heart ko beat ho
+Ma timi sanga hamesha rahna chahanchu
+Timi mero life ko sweetness ho
+Timi mero forever ho
+Hamesha timi mero saath rahun`;
+
+function typeLoveLetter(){
+  let i=0;
+  letterText.innerText="";
+  let interval=setInterval(()=>{
+    if(i<loveLetter.length){
+      letterText.innerText+=loveLetter[i];
+      i++;
+    } else clearInterval(interval);
+  },40);
+}
+</script>
+</body>
+</html>
